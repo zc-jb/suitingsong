@@ -8,10 +8,10 @@ package.domain = org.suitingsong
 source.dir = .
 source.include_exts = py,png,jpg,kv,atlas,ttf,otf
 
-version = 0.1.0
+version = 0.2.0
 
-# Android 上使用系统自带播放器（kivy 的 android 音频后端），无需额外依赖
-requirements = python3,kivy
+# Android 使用系统 MediaPlayer；在线播放需要 requests
+requirements = python3,kivy,requests
 
 orientation = portrait
 fullscreen = 0
@@ -20,8 +20,9 @@ icon.filename = %(source.dir)s/assets/icon.png
 presplash.filename = %(source.dir)s/assets/presplash.png
 android.presplash_color = #0E1117
 
-# 读取手机里的音乐文件
-android.permissions = READ_EXTERNAL_STORAGE,READ_MEDIA_AUDIO,WAKE_LOCK
+# 读取手机里的音乐文件 + 联网听在线曲库
+android.permissions = READ_EXTERNAL_STORAGE,READ_MEDIA_AUDIO,WAKE_LOCK,INTERNET
+
 android.api = 34
 android.minapi = 24
 android.ndk_api = 24
