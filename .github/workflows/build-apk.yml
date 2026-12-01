@@ -46,10 +46,21 @@ jobs:
 
       - name: Build debug APK
         run: |
-          yes | buildozer -v android debug 2>&1 | tail -n 200
+          set -o pipefail
+          buildozer -v android debug 2>&1 | tee build.log | tail -n 250
+          ls -la bin/ || true
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: suitingsong-apk
           path: bin/*.apk
+          if-no-files-found: error
+
+      - name: Upload build log
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: build-log
+          path: build.log
