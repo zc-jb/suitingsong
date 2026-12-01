@@ -1,0 +1,25 @@
+name: Build Android APK
+
+# 在 GitHub 上自动把 main.py 打包成可安装的 APK，无需本地装 Linux 环境
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build debug APK with buildozer
+        uses: ArtemSBulgakov/buildozer-action@v1
+        with:
+          command: buildozer android debug
+          buildozer_version: stable
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: suitingsong-apk
+          path: bin/*.apk
